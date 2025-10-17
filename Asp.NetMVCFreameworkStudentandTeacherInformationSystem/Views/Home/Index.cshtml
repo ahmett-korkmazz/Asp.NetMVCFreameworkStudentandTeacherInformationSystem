@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilgi Sistemi - Giriş</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <div class="container">
+        <div class="row min-vh-100 align-items-center justify-content-center">
+            <div class="col-md-10 col-lg-8">
+                <!-- Üst Başlık -->
+                <div class="text-center mb-5">
+                    <i class="bi bi-mortarboard-fill text-primary" style="font-size: 4rem;"></i>
+                    <h1 class="display-4 fw-bold mt-3">Öğretim Bilgi Sistemi</h1>
+                    <p class="lead text-muted">Hoş Geldiniz</p>
+                </div>
+
+                <!-- Bilgilendirme Kartı -->
+                <div class="card shadow-lg border-0 mb-4">
+                    <div class="card-body p-4">
+                        <div class="alert alert-info border-0 mb-4" role="alert">
+                            <i class="bi bi-info-circle-fill me-2"></i>
+                            <strong>Lütfen giriş tipinizi seçiniz</strong>
+                            <p class="mb-0 mt-2">Sisteme devam edebilmek için öğrenci veya öğretmen girişi yapmanız gerekmektedir.</p>
+                        </div>
+
+                        <h4 class="card-title text-center mb-4">Giriş Türü Seçimi</h4>
+
+                        <div class="row g-4">
+                            <!-- Öğrenci Kartı -->
+                            <div class="col-md-6">
+                                <div class="card h-100 border-primary shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                                            <i class="bi bi-person-fill text-primary" style="font-size: 3rem;"></i>
+                                        </div>
+                                        <h5 class="card-title fw-bold mb-3">Öğrenci Girişi</h5>
+                                        <p class="card-text text-muted mb-4">
+                                            Ders programı, notlar ve duyurular için öğrenci girişi yapın.
+                                        </p>
+                                        <ul class="list-unstyled text-start mb-4">
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ders Programı</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Not Görüntüleme</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Duyurular</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Ödev Takibi</li>
+                                        </ul>
+                                        <button class="btn btn-primary btn-lg w-100" onclick="selectUserType('student')">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>Öğrenci Olarak Giriş
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Öğretmen Kartı -->
+                            <div class="col-md-6">
+                                <div class="card h-100 border-success shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                                            <i class="bi bi-person-workspace text-success" style="font-size: 3rem;"></i>
+                                        </div>
+                                        <h5 class="card-title fw-bold mb-3">Öğretmen Girişi</h5>
+                                        <p class="card-text text-muted mb-4">
+                                            Öğrenci yönetimi ve not girişi için öğretmen girişi yapın.
+                                        </p>
+                                        <ul class="list-unstyled text-start mb-4">
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Not Girişi</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Öğrenci Yönetimi</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Duyuru Yayınlama</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Raporlama</li>
+                                        </ul>
+                                        <a class="btn btn-success btn-lg w-100" href="@Url.Action("Teacher","TeacherPanel","Areas")">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>Öğretmen Olarak Giriş
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--Müdür kartı-->
+                            <div class="col-md-6">
+                                <div class="card h-100 border-success shadow-sm">
+                                    <div class="card-body text-center p-4">
+                                        <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex p-4 mb-3">
+                                            <i class="bi bi-person-workspace text-success" style="font-size: 3rem;"></i>
+                                        </div>
+                                        <h5 class="card-title fw-bold mb-3">Yönetim Girişi</h5>
+                                       
+                                        <ul class="list-unstyled text-start mb-4">
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Öğretmen Yönetimi</li>
+                                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Öğrenci Yönetimi</li>
+                                        </ul>
+                                        <a class="btn btn-success btn-lg w-100" href="@Url.Action("Admin","Admin","Areas")">
+                                            <i class="bi bi-box-arrow-in-right me-2"></i>Müdür Olarak Giriş
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alt Bilgi -->
+                <div class="text-center text-muted">
+                    <small>
+                        <i class="bi bi-shield-check me-1"></i>
+                        Güvenli bağlantı ile korunmaktasınız
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function selectUserType(type) {
+            if (type === 'student') {
+                // Öğrenci giriş sayfasına yönlendir
+                window.location.href = '/Student/Login';
+            } else if (type === 'teacher') {
+                // Öğretmen giriş sayfasına yönlendir
+                window.location.href = '/Teacher/Login';
+            }
+        }
+    </script>
+</body>
+</html>

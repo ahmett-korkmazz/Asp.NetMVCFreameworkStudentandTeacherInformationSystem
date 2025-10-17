@@ -1,0 +1,78 @@
+﻿@model Asp.NetMVCFreameworkStudentandTeacherInformationSystem.Models.Teacher
+@Html.Partial("_SideBar")
+@{
+    ViewBag.Title = "CreateTeacher";
+}
+
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+    <div style="width: 100%; max-width: 600px; padding: 30px; background-color: #f9f9f9; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+        <h2 style="text-align: center; margin-bottom: 10px;">Öğretmen Ekle</h2>
+        <hr style="margin-bottom: 30px;" />
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TeacherName, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.EditorFor(model => model.TeacherName, new { htmlAttributes = new { @class = "form-control", placeholder = "Adınızı giriniz" } })
+                        @Html.ValidationMessageFor(model => model.TeacherName, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TeacherSurname, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.EditorFor(model => model.TeacherSurname, new { htmlAttributes = new { @class = "form-control", placeholder = "Soyadınızı giriniz" } })
+                        @Html.ValidationMessageFor(model => model.TeacherSurname, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TeacherEmail, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.EditorFor(model => model.TeacherEmail, new { htmlAttributes = new { @class = "form-control", placeholder = "E-posta adresiniz" } })
+                        @Html.ValidationMessageFor(model => model.TeacherEmail, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TeacherUsername, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.EditorFor(model => model.TeacherUsername, new { htmlAttributes = new { @class = "form-control", placeholder = "Kullanıcı adınız" } })
+                        @Html.ValidationMessageFor(model => model.TeacherUsername, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TeacherPassword, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.PasswordFor(model => model.TeacherPassword, new { @class = "form-control", placeholder = "Şifreniz" })
+                        @Html.ValidationMessageFor(model => model.TeacherPassword, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Teacherbranch, htmlAttributes: new { @class = "control-label col-md-4" })
+                    <div class="col-md-8">
+                        @Html.PasswordFor(model => model.Teacherbranch, new { @class = "form-control", placeholder = "Branş" })
+                        @Html.ValidationMessageFor(model => model.Teacherbranch, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-4 col-md-8">
+                        <input type="submit" value="Öğretmen Ekle" class="btn btn-primary btn-block" style="margin-top: 10px;" />
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div style="text-align: center; margin-top: 20px;">
+            @Html.ActionLink("Listeye Dön", "Index", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
+</div>
